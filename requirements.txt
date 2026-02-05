@@ -1,0 +1,11 @@
+pandas
+requests
+beautifulsoup4
+lxml
+openpyxl
+sqlalchemy
+psycopg2-binary
+numpy
+fastapi
+uvicorn
+

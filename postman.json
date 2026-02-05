@@ -1,0 +1,117 @@
+{
+  "info": {
+    "_postman_id": "a9c1e7d2-4a6b-4c5a-9d10-ans-intuitivecare",
+    "name": "API ANS - IntuitiveCare",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Coleção Postman para demonstração da API ANS - IntuitiveCare"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://potential-spoon-v95gjqj6jjx2p6r9-8000.app.github.dev",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Operadoras",
+      "item": [
+        {
+          "name": "Listar Operadoras (Paginação e Busca)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/operadoras?page=1&limit=10&busca=unimed",
+              "host": ["{{base_url}}"],
+              "path": ["api", "operadoras"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "busca", "value": "unimed" }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"reg_ans\": \"12345\",\n      \"cnpj\": \"12345678000199\",\n      \"razao_social\": \"UNIMED SAUDE LTDA\",\n      \"uf\": \"SP\"\n    }\n  ],\n  \"metadata\": {\n    \"total\": 120,\n    \"page\": 1,\n    \"limit\": 10\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Detalhes da Operadora",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/operadoras/12345678000199",
+              "host": ["{{base_url}}"],
+              "path": ["api", "operadoras", "12345678000199"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"reg_ans\": \"12345\",\n  \"cnpj\": \"12345678000199\",\n  \"razao_social\": \"UNIMED SAUDE LTDA\",\n  \"uf\": \"SP\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Histórico de Despesas da Operadora",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/operadoras/12345/despesas",
+              "host": ["{{base_url}}"],
+              "path": ["api", "operadoras", "12345", "despesas"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"reg_ans\": \"12345\",\n  \"historico\": [\n    {\n      \"ano\": 2023,\n      \"trimestre\": 1,\n      \"valor_despesa\": 1500000.5\n    },\n    {\n      \"ano\": 2023,\n      \"trimestre\": 2,\n      \"valor_despesa\": 1620000.75\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Estatísticas",
+      "item": [
+        {
+          "name": "Estatísticas Gerais",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/estatisticas",
+              "host": ["{{base_url}}"],
+              "path": ["api", "estatisticas"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"estatisticas_gerais\": {\n    \"total_geral\": 987654321.45,\n    \"media_geral\": 123456.78\n  },\n  \"top_5_operadoras\": [\n    {\n      \"razao_social\": \"UNIMED SAUDE LTDA\",\n      \"total\": 120000000.0\n    },\n    {\n      \"razao_social\": \"AMIL ASSISTENCIA MEDICA\",\n      \"total\": 98000000.0\n    }\n  ],\n  \"evolucao_trimestral\": [\n    {\n      \"ano\": 2022,\n      \"trimestre\": 4,\n      \"total\": 250000000.0\n    },\n    {\n      \"ano\": 2023,\n      \"trimestre\": 1,\n      \"total\": 270000000.0\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
